@@ -16,6 +16,23 @@ const getPrice = async (symbol) => {
     return response.data;
 };
 
+const getKlines = async (symbol, interval, limit) => {
+
+    const response = await axios.get(
+        `${BINANCE_BASE_URL}/api/v3/klines`,
+        {
+            params: {
+                symbol,
+                interval,
+                limit
+            }
+        }
+    );
+
+    return response.data;
+};
+
 module.exports = {
-    getPrice
+    getPrice,
+    getKlines
 };
